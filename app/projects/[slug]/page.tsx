@@ -11,7 +11,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) return {};
-  return { title: `${project.title} — Praveen Raj`, description: project.tagline };
+  return {
+    title: `${project.title} — Praveen Raj`,
+    description: project.tagline,
+  };
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
@@ -21,7 +24,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   return (
     <main className="min-h-screen bg-[#0d0d0d] text-white font-inter">
       <div className="max-w-187 mx-auto px-4 md:px-9.5 py-12">
-
         {/* ── Hero header ───────────────────────────────── */}
         <div className="flex items-start gap-5 mb-8">
           {project.icon && (
@@ -30,12 +32,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               alt={project.title}
               width={80}
               height={80}
-              className="rounded-[20px] size-20 shadow-lg flex-shrink-0"
+              className="rounded-[20px] size-20 shadow-lg shrink-0"
             />
           )}
           <div>
             <div className="flex items-center gap-2.5 mb-2 flex-wrap">
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{project.title}</h1>
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+                {project.title}
+              </h1>
               {project.featured && (
                 <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white bg-[linear-gradient(90deg,#566cec,#d749af_50%,#ff7c51)]">
                   NEW
@@ -83,7 +87,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* ── Hero image ────────────────────────────────── */}
-        <div className="border border-dashed border-white/15 rounded-2xl overflow-hidden mb-12 aspect-[16/10] flex items-center justify-center bg-white/[0.02]">
+        <div className="border border-dashed border-white/15 rounded-2xl overflow-hidden mb-12 aspect-16/10 flex items-center justify-center bg-white/2">
           {project.heroImage ? (
             <Image
               src={project.heroImage}
@@ -94,7 +98,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             />
           ) : (
             <div className="text-center">
-              <p className="text-white/30 text-sm">{project.heroCaption ?? "Hero screenshot"}</p>
+              <p className="text-white/30 text-sm">
+                {project.heroCaption ?? "Hero screenshot"}
+              </p>
               <p className="text-white/15 text-xs mt-1">1600 × 1000</p>
             </div>
           )}
@@ -102,7 +108,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
         {/* ── Content + sidebar ─────────────────────────── */}
         <div className="grid md:grid-cols-[1fr_300px] gap-8 mb-12">
-
           {/* Left: narrative */}
           <div className="space-y-8">
             <section>
@@ -116,11 +121,16 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <p className="text-[11px] font-semibold tracking-widest text-white/30 uppercase mb-3">
                 What I Built
               </p>
-              <p className="text-white/80 leading-relaxed mb-4">{project.whatBuilt}</p>
+              <p className="text-white/80 leading-relaxed mb-4">
+                {project.whatBuilt}
+              </p>
               <ul className="space-y-2">
                 {project.whatBuiltBullets.map((b, i) => (
-                  <li key={i} className="flex gap-2.5 text-white/70 text-sm leading-relaxed">
-                    <span className="mt-1.5 size-1.5 rounded-full bg-white/30 flex-shrink-0" />
+                  <li
+                    key={i}
+                    className="flex gap-2.5 text-white/70 text-sm leading-relaxed"
+                  >
+                    <span className="mt-1.5 size-1.5 rounded-full bg-white/30 shrink-0" />
                     {b}
                   </li>
                 ))}
@@ -131,7 +141,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <p className="text-[11px] font-semibold tracking-widest text-white/30 uppercase mb-3">
                 What I'd Change
               </p>
-              <p className="text-white/80 leading-relaxed">{project.whatChanged}</p>
+              <p className="text-white/80 leading-relaxed">
+                {project.whatChanged}
+              </p>
             </section>
           </div>
 
@@ -140,15 +152,26 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             {project.screenshots.map((s, i) => (
               <div
                 key={i}
-                className="border border-dashed border-white/15 rounded-xl overflow-hidden flex items-center justify-center bg-white/[0.02]"
-                style={{ aspectRatio: `${s.width} / ${s.height}`, maxHeight: 300 }}
+                className="border border-dashed border-white/15 rounded-xl overflow-hidden flex items-center justify-center bg-white/2"
+                style={{
+                  aspectRatio: `${s.width} / ${s.height}`,
+                  maxHeight: 300,
+                }}
               >
                 {s.url ? (
-                  <Image src={s.url} alt={s.caption} width={s.width} height={s.height} className="w-full h-full object-cover" />
+                  <Image
+                    src={s.url}
+                    alt={s.caption}
+                    width={s.width}
+                    height={s.height}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <div className="text-center p-4">
                     <p className="text-white/30 text-xs">{s.caption}</p>
-                    <p className="text-white/15 text-[10px] mt-0.5">{s.width} × {s.height}</p>
+                    <p className="text-white/15 text-[10px] mt-0.5">
+                      {s.width} × {s.height}
+                    </p>
                   </div>
                 )}
               </div>
@@ -181,8 +204,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         {(project.demoUrl || project.githubUrl) && (
           <div className="rounded-2xl bg-[linear-gradient(135deg,#1a1a2e,#16213e)] border border-white/10 px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 mb-12">
             <div>
-              <h2 className="text-2xl font-bold font-Fraunces mb-1">See it running</h2>
-              <p className="text-white/50 text-sm">Demo account preloaded with sample data.</p>
+              <h2 className="text-2xl font-bold font-Fraunces mb-1">
+                See it running
+              </h2>
+              <p className="text-white/50 text-sm">
+                Demo account preloaded with sample data.
+              </p>
             </div>
             <div className="flex gap-3 flex-wrap">
               {project.demoUrl && (
@@ -221,7 +248,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </span>
               <span className="font-semibold">{project.prev.title}</span>
             </Link>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
 
           {project.next ? (
             <Link
@@ -233,9 +262,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </span>
               <span className="font-semibold">{project.next.title}</span>
             </Link>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
         </div>
-
       </div>
     </main>
   );
