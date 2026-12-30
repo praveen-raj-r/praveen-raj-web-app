@@ -25,7 +25,7 @@ const Intro = ({
         <div className="max-w-187 w-full mx-auto relative items-center py-0 md:px-0 px-2">
           <div className="px-4 md:px-9.5 md:pt-4 md:pb-0 pt-1 pb-1">
             <div>
-              <h2 className="text-4xl md:text-[56px] font-light tracking-[-1.5px] md:tracking-[-2.5px] leading-8.5 md:leading-13.5 max-w-200 font-Fraunces">
+              <h1 className="text-4xl md:text-[56px] font-light tracking-[-1.5px] md:tracking-[-2.5px] leading-8.5 md:leading-13.5 max-w-200 font-Fraunces">
                 Hi <span className="animate-pulse">👋</span>, I’m
                 <Dialog>
                   <DialogTrigger className="cursor-pointer">
@@ -51,7 +51,7 @@ const Intro = ({
                 </Dialog>
                 Praveen Raj, <br /> a frontend engineer who builds complex,
                 interactive SaaS with real-time UIs and scalable design systems.
-              </h2>
+              </h1>
             </div>
           </div>
         </div>

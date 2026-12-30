@@ -1,6 +1,6 @@
 export default function BlogPostLoading() {
   return (
-    <main className="min-h-screen relative before:content-[''] before:absolute before:inset-0 before:-z-50 before:bg-[url('/blog-top-gradient.svg'),url('/blog-bottom-gradient.svg')] before:bg-no-repeat before:bg-position-[top_center,bottom_center] before:bg-size-[1400px] font-inter text-[#22242C] dark:text-white">
+    <main className="min-h-screen relative before:content-[''] before:absolute before:inset-0 before:-z-50 before:bg-[url('/header-gradient.svg'),url('/footer-gradient.svg')] before:bg-no-repeat before:bg-position-[top_center,bottom_center] before:bg-size-[1400px] font-inter text-[#22242C] dark:text-white">
       <div className="max-w-2xl mx-auto px-4 py-16 md:py-24 animate-pulse">
         {/* Back */}
         <div className="h-4 w-20 bg-black/8 dark:bg-white/8 rounded-full mb-12" />

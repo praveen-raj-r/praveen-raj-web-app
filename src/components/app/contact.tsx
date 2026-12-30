@@ -29,6 +29,8 @@ const contactSchema = z.object({
       (val) => !val || val.length >= 10,
       "Notes must be at least 10 characters",
     ),
+  // Honeypot: hidden from people, so only bots fill it in.
+  hp_field: z.string().optional(),
 });
 
 type ContactForm = z.infer<typeof contactSchema>;
@@ -161,6 +163,15 @@ function Contact() {
                 {/* ---------------- FORM ---------------- */}
                 <form onSubmit={handleSubmit(onSubmit)}>
                   <div className="space-y-6 p-2 py-6 md:p-6 max-w-2xl mx-auto">
+                    <input
+                      {...register("hp_field")}
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
                     {/* ---------------- NAME ---------------- */}
                     <div>
                       <p className="text-lg flex sm:flex-row flex-col sm:items-center gap-1">
@@ -169,6 +180,7 @@ function Contact() {
                         </span>
                         <input
                           {...register("name")}
+                          maxLength={100}
                           className="inline-block w-full border-b-2 border-dashed dark:border-[#978f8f] border-[#22242c7d] bg-transparent outline-none"
                           placeholder="your name"
                         />
@@ -186,6 +198,7 @@ function Contact() {
                         <span className="text-nowrap">I work at </span>
                         <input
                           {...register("workplace")}
+                          maxLength={150}
                           className="inline-block w-full border-b-2 border-dashed dark:border-[#978f8f] border-[#22242c7d] bg-transparent outline-none"
                           placeholder="where you work (optional)"
                         />
@@ -198,6 +211,7 @@ function Contact() {
                         <span>You can reach me at </span>
                         <input
                           {...register("email")}
+                          maxLength={254}
                           className="inline-block border-b-2 border-dashed dark:border-[#978f8f] border-[#22242c7d] bg-transparent outline-none"
                           placeholder="your email"
                         />
@@ -217,6 +231,7 @@ function Contact() {
                         </span>
                         <input
                           {...register("phone")}
+                          maxLength={20}
                           className="inline-block w-full border-b-2 border-dashed dark:border-[#978f8f] border-[#22242c7d] bg-transparent outline-none"
                           placeholder="your phone (optional)"
                         />
@@ -274,8 +289,10 @@ function Contact() {
 
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                         {helpOptions.map((item) => (
-                          <div
+                          <button
+                            type="button"
                             key={item}
+                            aria-pressed={selectedHelp.includes(item)}
                             onClick={() => toggleHelp(item)}
                             className={cn(
                               "cursor-pointer p-3 flex items-center justify-center border-2 border-dashed rounded-lg text-center transition-all",
@@ -285,7 +302,7 @@ function Contact() {
                             )}
                           >
                             {item}
-                          </div>
+                          </button>
                         ))}
                       </div>
 
@@ -301,6 +318,7 @@ function Contact() {
                       <p className="text-lg">Additional details:</p>
                       <textarea
                         {...register("notes")}
+                        maxLength={2000}
                         rows={4}
                         className="w-full border-2 border-dashed dark:border-[#978f8f] border-[#22242c7d] p-2 bg-transparent outline-none rounded-lg"
                         placeholder="Tell me more..."
