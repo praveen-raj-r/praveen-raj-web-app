@@ -52,6 +52,7 @@ function Contact() {
   "use no memo";
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -96,8 +97,12 @@ function Contact() {
 
     const result = await response.json();
 
+    if (response.status === 429) {
+      throw new Error("Too many messages. Please try again in a few minutes.");
+    }
+
     if (!result.success) {
-      throw new Error(result.error || "Submission failed");
+      throw new Error("Something went wrong. Please try again.");
     }
   };
 
@@ -105,6 +110,7 @@ function Contact() {
   const onSubmit = async (data: ContactForm) => {
     setLoading(true);
     setSuccess(false);
+    setSubmitError("");
 
     try {
       await submitContactForm(data);
@@ -113,7 +119,12 @@ function Contact() {
       reset();
     } catch (error) {
       console.log("❌ Error submitting form:", error);
-      alert("Something went wrong. Please try again.");
+      // fetch() throws a TypeError when the request never reaches the server.
+      setSubmitError(
+        error instanceof Error && !(error instanceof TypeError)
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -331,6 +342,12 @@ function Contact() {
                     </div>
 
                     {/* ---------------- SUBMIT ---------------- */}
+                    {submitError && (
+                      <p role="alert" className="text-red-400 text-sm">
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
                       disabled={loading}
