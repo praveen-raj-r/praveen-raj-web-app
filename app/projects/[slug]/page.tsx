@@ -33,6 +33,14 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main className="min-h-screen bg-[#0d0d0d] text-white font-inter">
       <div className="max-w-187 mx-auto px-4 md:px-9.5 py-12">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white transition mb-10"
+        >
+          <ArrowLeft className="size-3.5" />
+          All projects
+        </Link>
+
         {/* ── Hero header ───────────────────────────────── */}
         <div className="flex items-start gap-5 mb-8">
           {project.icon && (
