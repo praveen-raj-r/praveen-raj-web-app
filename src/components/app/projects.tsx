@@ -4,6 +4,8 @@ import Link from "next/link";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import DesignedHeading from "@/components/app/designed-heading";
 import { ArrowUpRight } from "lucide-react";
+import projectDetails from "@/data/projects-detail";
+import { formatRange } from "@/lib/dates";
 
 type ProjectRow = {
   id: string;
@@ -43,10 +45,15 @@ const Projects = async () => {
           />
 
           <div className="relative flex flex-wrap justify-center gap-2.5 md:gap-3.5 mt-1.5 p-1">
-            {projects.map((project: ProjectRow) => (
+            {projects.map((project: ProjectRow) => {
+              const slug = project.title.toLowerCase().replace(/\s+/g, "-");
+              const detail = projectDetails.find((p) => p.slug === slug);
+              const dates = detail ? formatRange(detail.start, detail.end) : project.year;
+
+              return (
               <Link
                 className="w-[calc(50%-5px)] md:w-[calc(33.333%-10px)] text-[#ecedee] cursor-pointer block"
-                href={`/projects/${project.title.toLowerCase().replace(/\s+/g, "-")}`}
+                href={`/projects/${slug}`}
                 key={project.id}
               >
                 <div className="group relative cursor-pointer mb-3 flex flex-col items-center gap-4 px-3 py-8 rounded-[20px] dark:bg-[#191920e6] bg-[#f5f5f599] overflow-hidden">
@@ -75,7 +82,7 @@ const Projects = async () => {
                       {project.title}
                     </h3>
                     <h4 className="text-[13px] opacity-70 dark:text-white text-[#22242C]">
-                      {project.year}
+                      {dates}
                     </h4>
                   </div>
 
@@ -88,7 +95,7 @@ const Projects = async () => {
                       {project.description}
                     </p>
                     <h4 className="text-[12px] font-medium opacity-40 mt-3 dark:text-white text-[#22242C]">
-                      {project.year}
+                      {dates}
                     </h4>
                     <div className="mt-4 p-2 rounded-full bg-white/10 border border-white/10 hover:bg-[#00bb83] transition-colors">
                       <ArrowUpRight size={18} />
@@ -99,7 +106,8 @@ const Projects = async () => {
                   <p className="line-clamp-3 text-xs">{project.description}.</p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex justify-center mt-4">

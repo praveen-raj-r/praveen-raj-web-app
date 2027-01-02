@@ -8,6 +8,9 @@ export type ProjectDetail = {
   role: string;
   stack: string;
   timeline: string;
+  /** First and last month worked on, as "YYYY-MM-DD". */
+  start: string;
+  end: string;
   status: string;
   statusUrl?: string;
   heroImage?: string;
@@ -35,9 +38,12 @@ const projects: ProjectDetail[] = [
     role: "Solo — design + full-stack build",
     stack: "Next.js · Convex · Clerk",
     timeline: "Dec 2025 – Aug 2026, nights/weekends",
+    start: "2025-12-01",
+    end: "2026-08-01",
     status: "Live",
     statusUrl: "https://hostr-ai.vercel.app/",
-    heroCaption: "Dashboard with live analytics",
+    heroImage: "/projects/hostr/hero.jpg",
+    heroCaption: "Hostr landing page",
     problem:
       "Event management workflows are often fragmented across tools — a form for signups, a spreadsheet for attendees, no visibility into who's actually registered. Organizers spend more time stitching tools together than running the event, and attendees get a clunky, inconsistent discovery and registration experience.",
     whatBuilt:
@@ -50,8 +56,8 @@ const projects: ProjectDetail[] = [
     whatChanged:
       "The AI generation endpoint rate-limits per user with an in-memory Map, which only holds within a single serverless instance on Vercel — I'd move that to a shared store like Upstash Redis so the limit actually holds across instances.",
     screenshots: [
-      { caption: "QR check-in on mobile", width: 390, height: 844 },
-      { caption: "Attendees table", width: 1200, height: 800 },
+      { caption: "Hostr on mobile", width: 390, height: 844, url: "/projects/hostr/mobile.jpg" },
+      { caption: "How it works, for attendees and organizers", width: 1200, height: 800, url: "/projects/hostr/how-it-works.jpg" },
     ],
     builtWith: [
       { name: "Next.js", icon: "/tech-stack/nextjs.png" },
@@ -75,7 +81,11 @@ const projects: ProjectDetail[] = [
     role: "Solo — design + frontend build",
     stack: "React · TypeScript · TanStack Query · OpenWeather API",
     timeline: "Built Mar 2025, revisited Dec 2025 – Jan 2026 for polish",
+    start: "2025-03-01",
+    end: "2026-01-01",
     status: "Shipped",
+    heroImage: "/projects/weatherly/hero.jpg",
+    heroCaption: "Current conditions, 24-hour trend and 5-day forecast",
     problem:
       "Most weather apps overload one screen with hourly bars, pressure, UV index and more, all competing for attention when someone usually just wants today's conditions and a quick check on a few other cities. Weatherly scopes that down to current conditions, an hourly trend, and a 5-day outlook, with favorites for the cities you actually check.",
     whatBuilt:
@@ -88,8 +98,8 @@ const projects: ProjectDetail[] = [
     whatChanged:
       "The city search has no debounce — every keystroke past 3 characters fires a new geocoding request, and only TanStack Query's cache keeps that from hitting the API repeatedly. I'd add a debounce, and also wire the current-conditions card's background to actual weather data instead of the fixed slate gradient it uses now.",
     screenshots: [
-      { caption: "Current conditions view", width: 390, height: 844 },
-      { caption: "5-day forecast", width: 1200, height: 800 },
+      { caption: "Current conditions on mobile", width: 390, height: 844, url: "/projects/weatherly/mobile.jpg" },
+      { caption: "5-day forecast", width: 1200, height: 800, url: "/projects/weatherly/forecast.jpg" },
     ],
     builtWith: [
       { name: "React", icon: "/tech-stack/react.png" },
@@ -113,6 +123,8 @@ const projects: ProjectDetail[] = [
     role: "Solo — design + full-stack build",
     stack: "Next.js · Convex · Clerk · Gemini",
     timeline: "Dec 2025 – Aug 2026, nights/weekends",
+    start: "2025-12-01",
+    end: "2026-08-01",
     status: "Live",
     statusUrl: "https://inkbotai.vercel.app/",
     problem:
@@ -153,8 +165,12 @@ const projects: ProjectDetail[] = [
     role: "Solo — design + full-stack build",
     stack: "React · TypeScript · Supabase · dnd-kit",
     timeline: "Aug – Sep 2026, nights/weekends",
+    start: "2026-08-01",
+    end: "2026-09-01",
     status: "Live",
     statusUrl: "https://live-kanban-board.vercel.app/",
+    heroImage: "/projects/live-board/hero.jpg",
+    heroCaption: "Kanban board with sample cards",
     problem:
       "Most Kanban tools assume you're setting up a persistent workspace — sign up, create an org, invite people — before you can track a single list of tasks together. For a quick, ad hoc bit of shared planning, that's a lot of friction for something that should be as simple as sharing a link. LiveBoard skips all of it: one URL is the whole access model, and anyone who opens it is instantly looking at, and editing, the same live board.",
     whatBuilt:
@@ -167,8 +183,7 @@ const projects: ProjectDetail[] = [
     whatChanged:
       "Conflict resolution is last-write-wins by timestamp, which is fine for whole-card drags but would silently discard one side of two people editing the same field at once. If rebuilding, I'd reach for a proper CRDT — something like Yjs — specifically for the card description field, where concurrent text edits are the realistic failure case.",
     screenshots: [
-      { caption: "Kanban board view", width: 1200, height: 800 },
-      { caption: "Card detail on mobile", width: 390, height: 844 },
+      { caption: "Kanban board on mobile", width: 390, height: 844, url: "/projects/live-board/mobile.jpg" },
     ],
     builtWith: [
       { name: "React", icon: "/tech-stack/react.png" },

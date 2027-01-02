@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import projects from "@/data/projects-detail";
+import { formatDuration, formatRange } from "@/lib/dates";
 import Texture from "@/components/app/texture";
 
 const PROJECTS_URL = "https://praveen-raj.vercel.app/projects";
@@ -64,6 +65,10 @@ export default function ProjectsPage() {
                 </h2>
                 <p className="text-sm text-black/50 dark:text-white/50 leading-relaxed">
                   {project.tagline}
+                </p>
+                <p className="text-xs text-black/40 dark:text-white/30 mt-1">
+                  {formatRange(project.start, project.end)} ·{" "}
+                  {formatDuration(project.start, project.end)}
                 </p>
               </div>
               <ArrowRight className="size-4 text-black/30 dark:text-white/20 shrink-0 mt-1 transition-transform group-hover:translate-x-1" />

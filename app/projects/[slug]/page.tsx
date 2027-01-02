@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import projects from "@/data/projects-detail";
+import { formatDuration, formatRange } from "@/lib/dates";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -54,7 +55,7 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
               )}
               <span className="text-[13px] font-semibold px-3 py-0.5 rounded-full bg-white/10 text-white/70">
-                {project.year}
+                {formatRange(project.start, project.end)}
               </span>
             </div>
             <p className="text-white/50 text-lg">{project.tagline}</p>
@@ -66,7 +67,10 @@ export default async function ProjectPage({ params }: Props) {
           {[
             { label: "ROLE", value: project.role },
             { label: "STACK", value: project.stack },
-            { label: "TIMELINE", value: project.timeline },
+            {
+              label: "TIMELINE",
+              value: `${project.timeline} (${formatDuration(project.start, project.end)})`,
+            },
             {
               label: "STATUS",
               value: project.status,
@@ -95,24 +99,19 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         {/* ── Hero image ────────────────────────────────── */}
-        <div className="border border-dashed border-white/15 rounded-2xl overflow-hidden mb-12 aspect-16/10 flex items-center justify-center bg-white/2">
-          {project.heroImage ? (
+        {project.heroImage && (
+          <div className="border border-white/10 rounded-2xl overflow-hidden mb-12 aspect-16/10">
             <Image
               src={project.heroImage}
               alt={project.heroCaption ?? project.title}
               width={1600}
               height={1000}
-              className="w-full h-full object-cover"
+              sizes="(max-width: 748px) 100vw, 672px"
+              priority
+              className="w-full h-full object-cover object-top"
             />
-          ) : (
-            <div className="text-center">
-              <p className="text-white/30 text-sm">
-                {project.heroCaption ?? "Hero screenshot"}
-              </p>
-              <p className="text-white/15 text-xs mt-1">1600 × 1000</p>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* ── Content + sidebar ─────────────────────────── */}
         <div className="grid md:grid-cols-[1fr_300px] gap-8 mb-12">
@@ -157,33 +156,29 @@ export default async function ProjectPage({ params }: Props) {
 
           {/* Right: screenshots + built with */}
           <div className="space-y-4">
-            {project.screenshots.map((s, i) => (
-              <div
-                key={i}
-                className="border border-dashed border-white/15 rounded-xl overflow-hidden flex items-center justify-center bg-white/2"
-                style={{
-                  aspectRatio: `${s.width} / ${s.height}`,
-                  maxHeight: 300,
-                }}
-              >
-                {s.url ? (
-                  <Image
-                    src={s.url}
-                    alt={s.caption}
-                    width={s.width}
-                    height={s.height}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="text-center p-4">
-                    <p className="text-white/30 text-xs">{s.caption}</p>
-                    <p className="text-white/15 text-[10px] mt-0.5">
-                      {s.width} × {s.height}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
+            {project.screenshots.map(
+              (s) =>
+                s.url && (
+                  <figure key={s.url}>
+                    <div
+                      className={`border border-white/10 rounded-xl overflow-hidden ${s.height > s.width ? "max-w-45 mx-auto" : ""}`}
+                      style={{ aspectRatio: `${s.width} / ${s.height}` }}
+                    >
+                      <Image
+                        src={s.url}
+                        alt={s.caption}
+                        width={s.width}
+                        height={s.height}
+                        sizes="300px"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="text-white/40 text-xs text-center mt-2">
+                      {s.caption}
+                    </figcaption>
+                  </figure>
+                ),
+            )}
 
             {project.builtWith.length > 0 && (
               <div className="border border-white/10 rounded-xl p-4">

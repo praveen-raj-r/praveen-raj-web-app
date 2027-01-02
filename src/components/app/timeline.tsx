@@ -3,10 +3,13 @@ import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { badgeStyles } from "@/data/timelines";
 import DesignedHeading from "@/components/app/designed-heading";
 import { cn } from "@/lib/utils";
+import projectDetails from "@/data/projects-detail";
+import { formatDuration, formatRange } from "@/lib/dates";
 import { ExternalLink, Github } from "lucide-react";
 
 type TimelineRow = {
   id: string;
+  type: string;
   title: string;
   start_date: string;
   end_date: string | null;
@@ -22,23 +25,45 @@ const fetchTimeline = unstable_cache(
     const supabase = createServerSupabaseClient();
     const { data } = await supabase
       .from("portfolio_timeline")
-      .select("id, title, start_date, end_date, is_current, description, labels, github, link")
+      .select("id, type, title, start_date, end_date, is_current, description, labels, github, link")
       .order("sort_order", { ascending: false });
     return data ?? [];
   },
-  ["portfolio-timeline"],
+  ["portfolio-timeline-v2"],
   { revalidate: 3600, tags: ["timeline"] },
 );
 
-const Timeline = async () => {
-  const data = await fetchTimeline();
+// Jobs and projects show how long they lasted; everything else keeps its date.
+function dateInfo(item: TimelineRow) {
+  const project = projectDetails.find((p) => p.githubUrl && p.githubUrl === item.github);
+  const period = project
+    ? { start: project.start, end: project.end }
+    : item.type === "work"
+      ? { start: item.start_date, end: item.end_date ?? undefined }
+      : null;
 
-  const timelines = (data ?? []).map((item: TimelineRow) => ({
+  if (period) {
+    return {
+      range: formatRange(period.start, period.end),
+      duration: formatDuration(period.start, period.end),
+    };
+  }
+
+  return {
     range: item.is_current
       ? `${item.start_date} – Present`
       : item.end_date
         ? `${item.start_date} – ${item.end_date}`
         : item.start_date,
+    duration: undefined,
+  };
+}
+
+const Timeline = async () => {
+  const data = await fetchTimeline();
+
+  const timelines = (data ?? []).map((item: TimelineRow) => ({
+    ...dateInfo(item),
     label: item.labels ?? [],
     title: item.title,
     desc: item.description ?? "",
@@ -68,13 +93,18 @@ const Timeline = async () => {
                     <div className="flex md:flex-row flex-col justify-center">
                       <div
                         className={cn(
-                          "min-w-25 mr-5 max-md:translate-y-1 -translate-y-1.5 max-md:border-l border-[#22242c26] dark:border-[#ecedee26]",
+                          "min-w-25 md:w-44 shrink-0 mr-5 max-md:translate-y-1 -translate-y-1.5 max-md:border-l border-[#22242c26] dark:border-[#ecedee26]",
                           index === timelines.length - 1 && "border-0!",
                         )}
                       >
                         <p className="text-right text-sm font-semibold max-md:text-left max-md:text-xs max-md:ml-7">
                           {timeline.range}
                         </p>
+                        {timeline.duration && (
+                          <p className="text-right text-xs opacity-50 max-md:text-left max-md:ml-7">
+                            {timeline.duration}
+                          </p>
+                        )}
                       </div>
                       <div
                         className={cn(
