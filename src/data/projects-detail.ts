@@ -203,7 +203,9 @@ const projects: ProjectDetail[] = [
     slug: "vitalscope",
     title: "VitalScope",
     tagline: "Real-user Core Web Vitals monitoring: a tiny SDK plus a dashboard",
-    icon: "",
+    icon: "/projects/vitalscope/icon.svg",
+    heroImage: "/projects/vitalscope/overview.png",
+    heroCaption: "VitalScope dashboard overview with sample data",
     featured: true,
     year: "2026",
     role: "Solo — design + full-stack build",
@@ -224,7 +226,10 @@ const projects: ProjectDetail[] = [
     ],
     whatChanged:
       "The ingest endpoint's rate limiter is in memory, so it only holds per serverless instance. The dashboard also has no dark mode yet, and the SDK's default endpoint is still the Vercel address instead of a custom domain.",
-    screenshots: [],
+    screenshots: [
+      { caption: "Dashboard on mobile", width: 780, height: 1688, url: "/projects/vitalscope/overview-mobile.png" },
+      { caption: "Per-page LCP distribution", width: 1280, height: 1500, url: "/projects/vitalscope/page-detail.png" },
+    ],
     builtWith: [
       { name: "Next.js", icon: "/tech-stack/nextjs.png" },
       { name: "React", icon: "/tech-stack/react.png" },
