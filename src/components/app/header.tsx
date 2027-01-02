@@ -5,13 +5,24 @@ import Logo from "./logo";
 import { Github, Instagram, Linkedin } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import MobileNav from "./mobile-nav";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { cn, handleScroll } from "@/lib/utils";
 
-const Header = () => {
-  const isManualScroll = useRef(false);
+// The page's sections from top to bottom, including "blog", which the nav links to as "writing".
+const SECTION_IDS = [
+  "resume",
+  "projects",
+  "blog",
+  "timeline",
+  "tech-stack",
+  "contact",
+];
 
-  const [activeSection, setActiveSection] = useState("projects");
+// Just below where handleScroll() leaves a section's top edge (200px).
+const ACTIVE_LINE = 220;
+
+const Header = () => {
+  const [activeSection, setActiveSection] = useState("");
 
   const navItems: Array<{ id?: string; href?: string; label: string }> = [
     { id: "projects", label: "projects" },
@@ -23,46 +34,33 @@ const Header = () => {
   ];
 
   const scrollToTop = () => {
-    isManualScroll.current = true;
-
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
-
-    setActiveSection("projects");
-
-    // ✅ Allow observer again after scroll finishes
-    setTimeout(() => {
-      isManualScroll.current = false;
-    }, 800);
   };
 
-  // ✅ Active Highlight Observer
+  // ✅ Highlight the last section that has reached the header
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isManualScroll.current) return; // ✅ Ignore observer updates
+    const updateActiveSection = () => {
+      let current = "";
+      for (const id of SECTION_IDS) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= ACTIVE_LINE) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
 
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-40% 0px -55% 0px",
-      },
-    );
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
 
-    navItems.forEach((item) => {
-      if (!item.id) return;
-      const section = document.getElementById(item.id);
-      if (section) observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   return (
@@ -80,7 +78,12 @@ const Header = () => {
                   {item.href ? (
                     <Link
                       href={item.href}
-                      className="text-sm capitalize font-semibold transition-all duration-300 text-nowrap dark:text-white/50 dark:hover:text-white text-[#22242C]/50 hover:text-[#22242C]"
+                      className={cn(
+                        "text-sm capitalize font-semibold transition-all duration-300 text-nowrap",
+                        activeSection === "blog"
+                          ? "text-[#22242C] dark:text-white"
+                          : "dark:text-white/50 dark:hover:text-white text-[#22242C]/50 hover:text-[#22242C]",
+                      )}
                     >
                       {item.label}
                     </Link>
