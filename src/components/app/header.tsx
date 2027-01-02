@@ -66,7 +66,7 @@ const Header = () => {
   return (
     <div className="max-w-187 mx-auto sticky top-0 z-50">
       <div className="pt-6 px-2">
-        <div className="bg-[#120c1b4c] px-7.5 py-4 rounded-[36px] flex justify-between backdrop-blur-[44px] shadow-[inset_0px_0px_8px_#ffffff14]">
+        <div className="bg-white/70 dark:bg-[#120c1b4c] border border-black/10 dark:border-transparent px-7.5 py-4 rounded-[36px] flex justify-between backdrop-blur-[44px] shadow-[inset_0px_0px_8px_#ffffff14]">
           {/* ✅ Logo */}
           <Logo onClick={scrollToTop} />
 
@@ -82,7 +82,7 @@ const Header = () => {
                         "text-sm capitalize font-semibold transition-all duration-300 text-nowrap",
                         activeSection === "blog"
                           ? "text-[#22242C] dark:text-white"
-                          : "dark:text-white/50 dark:hover:text-white text-[#22242C]/50 hover:text-[#22242C]",
+                          : "dark:text-white/50 dark:hover:text-white text-[#22242C]/75 hover:text-[#22242C]",
                       )}
                     >
                       {item.label}
@@ -94,7 +94,7 @@ const Header = () => {
                         "text-sm capitalize font-semibold transition-all duration-300 text-nowrap cursor-pointer",
                         activeSection === item.id
                           ? "text-[#22242C] dark:text-white opacity-100"
-                          : "dark:text-white/50 dark:hover:text-white text-[#22242C]/50 hover:text-[#22242C]",
+                          : "dark:text-white/50 dark:hover:text-white text-[#22242C]/75 hover:text-[#22242C]",
                       )}
                     >
                       {item.label}
