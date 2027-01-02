@@ -101,6 +101,15 @@ const Projects = async () => {
               </Link>
             ))}
           </div>
+
+          <div className="flex justify-center mt-4">
+            <Link
+              href="/projects"
+              className="text-sm font-semibold opacity-60 hover:opacity-100 transition-opacity"
+            >
+              All projects →
+            </Link>
+          </div>
         </div>
       </div>
     </div>

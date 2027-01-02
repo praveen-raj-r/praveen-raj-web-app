@@ -18,6 +18,9 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${project.title} — Praveen Raj`,
     description: project.tagline,
+    alternates: {
+      canonical: `https://praveen-raj.vercel.app/projects/${project.slug}`,
+    },
   };
 }
 

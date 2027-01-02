@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
+import projects from "@/data/projects-detail";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: "https://praveen-raj.vercel.app/projects",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...projects.map((project) => ({
+      url: `https://praveen-raj.vercel.app/projects/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...blogEntries,
   ];
 }

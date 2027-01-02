@@ -19,12 +19,10 @@ const BASE_URL = "https://praveen-raj.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Praveen Raj ⚡ Pixels, Code & Big Dreams 🚀 Frontend Engineer",
+  title: "Praveen Raj — Frontend Engineer | React & Next.js Developer",
   description:
-    "Experienced Frontend Engineer skilled in React.js, Tailwind CSS, and modern web development.",
+    "Praveen Raj is a frontend engineer in Chennai building data-heavy, real-time SaaS UIs with React, Next.js and TypeScript. Projects, writing and resume.",
   authors: [{ name: "Praveen Raj" }],
-  keywords: ["Frontend engineer", "React", "CSS", "JavaScript", "Chennai"],
-  alternates: { canonical: BASE_URL },
   verification: {
     google: "nosYX6tKm-AWWpD_Pkktfaq2Cg1XxWcZn3UzSk8WxFw",
   },
