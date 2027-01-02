@@ -4,7 +4,9 @@ const label = (d: Date) => `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 
 /** "Dec 2025 – Aug 2026"; leave `end` out for something still running. */
 export function formatRange(start: string, end?: string) {
-  return `${label(new Date(start))} – ${end ? label(new Date(end)) : "Present"}`;
+  const from = label(new Date(start));
+  const to = end ? label(new Date(end)) : "Present";
+  return from === to ? from : `${from} – ${to}`;
 }
 
 /** Length in months, counting both the first and last month: "3 yrs 9 mos". */

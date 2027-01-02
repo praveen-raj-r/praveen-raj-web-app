@@ -197,6 +197,44 @@ const projects: ProjectDetail[] = [
     demoUrl: "https://live-kanban-board.vercel.app/",
     githubUrl: "https://github.com/praveen-raj-r/live-board",
     prev: { title: "Inkbot", slug: "inkbot" },
+    next: { title: "VitalScope", slug: "vitalscope" },
+  },
+  {
+    slug: "vitalscope",
+    title: "VitalScope",
+    tagline: "Real-user Core Web Vitals monitoring: a tiny SDK plus a dashboard",
+    icon: "",
+    featured: true,
+    year: "2026",
+    role: "Solo — design + full-stack build",
+    stack: "Next.js · Supabase · TypeScript SDK",
+    timeline: "Nov 2026",
+    start: "2026-11-01",
+    end: "2026-11-01",
+    status: "Live",
+    statusUrl: "https://vitalscope-rum.vercel.app/",
+    problem:
+      "A lab test shows how fast a page is on one machine, not how fast it is for the people actually visiting it. To answer that you need measurements from real visits, broken down by page, device and release, and you need to know when there are too few samples to trust a number.",
+    whatBuilt:
+      "An SDK published to npm and a dashboard. The SDK measures LCP, INP and CLS in the visitor's browser and sends one beacon when the page is hidden. The dashboard shows the 75th percentile by page, device and release, and compares two releases side by side.",
+    whatBuiltBullets: [
+      "SDK under 5 KB gzipped including web-vitals, with CI failing if it grows past the budget; it never throws, sets no cookies and stores no IP addresses",
+      "One row per page view and metric, so a CLS or INP value that is reported again doesn't count the same visit twice",
+      "Daily rollups built with a SQL CUBE, because percentiles can't be combined across rows, and no verdict on any number backed by fewer than 30 samples",
+    ],
+    whatChanged:
+      "The ingest endpoint's rate limiter is in memory, so it only holds per serverless instance. The dashboard also has no dark mode yet, and the SDK's default endpoint is still the Vercel address instead of a custom domain.",
+    screenshots: [],
+    builtWith: [
+      { name: "Next.js", icon: "/tech-stack/nextjs.png" },
+      { name: "React", icon: "/tech-stack/react.png" },
+      { name: "TypeScript", icon: "/tech-stack/typescript.png" },
+      { name: "Supabase", icon: "/tech-stack/supabase.png" },
+      { name: "Tailwind CSS", icon: "/tech-stack/tailwindcss.png" },
+    ],
+    demoUrl: "https://vitalscope-rum.vercel.app/",
+    githubUrl: "https://github.com/praveen-raj-r/vitalscope",
+    prev: { title: "Live Board", slug: "live-board" },
   },
 ];
 

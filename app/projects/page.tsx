@@ -52,13 +52,15 @@ export default function ProjectsPage() {
               href={`/projects/${project.slug}`}
               className="group flex items-start gap-5 hover:opacity-90 transition-opacity"
             >
-              <Image
-                src={project.icon}
-                alt={project.title}
-                width={64}
-                height={64}
-                className="rounded-2xl size-16 shrink-0"
-              />
+              {project.icon && (
+                <Image
+                  src={project.icon}
+                  alt={project.title}
+                  width={64}
+                  height={64}
+                  className="rounded-2xl size-16 shrink-0"
+                />
+              )}
               <div className="flex-1 min-w-0">
                 <h2 className="font-semibold text-base md:text-lg tracking-[-0.3px] leading-snug mb-1">
                   {project.title}
